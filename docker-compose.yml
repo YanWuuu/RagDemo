@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  rag-app:
+    build: .
+    container_name: rag-demo
+    ports:
+      - "8000:8000"
+    volumes:
+      # 持久化数据库文件
+      - ./chat_history.db:/app/chat_history.db
+      # 持久化文档存储
+      - ./docs:/app/docs
+      # 持久化模型文件
+      - ./local_m3e_model:/app/local_m3e_model
+      # 持久化索引文件
+      - ./m3e_faiss_index.bin:/app/m3e_faiss_index.bin
+      - ./chunks_mapping.npy:/app/chunks_mapping.npy
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

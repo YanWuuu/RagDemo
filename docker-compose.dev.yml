@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  rag-app-dev:
+    build: .
+    container_name: rag-demo-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      # 开发模式：挂载源代码目录实现热重载
+      - .:/app
+      # 排除虚拟环境目录
+      - /app/.venv
+      - /app/__pycache__
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - DEVELOPMENT=1
+    restart: unless-stopped
+    command: ["python", "-u", "app.py"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
