@@ -1,25 +1,40 @@
-# RAG项目
+# RagDemo
 
-## Docker 运行项目
+An intelligent question answering system based on RAG
+
+## Quick Start
+
+Before running，Fill in your own API key in line 199 of the app.py file
+
+### Use Docker
 
 ```bash
 docker-compose up --build
 ```
 
-## 运行应用
+### or
 
 ```bash
 python app.py
 ```
-访问 http://localhost:8000/static/chat.html
+visit http://localhost:8000/static/chat.html
 
 
-## 开发工具
+## Development Tools
 
-### SQLite工具
-推荐使用 Navicat Premium Lite（免费版）  
-下载地址：https://www.navicat.com.cn/download/navicat-premium-lite
+SQLite：Navicat Premium Lite（Free Version） 
 
-### Vue3互动教程
+FastAPI
 
-https://cn.vuejs.org/tutorial/#step-1
+FAISS
+
+m3e-base
+
+LLM API
+
+Docker
+
+Vue3
+
+
+
